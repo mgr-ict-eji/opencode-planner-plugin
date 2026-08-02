@@ -9,7 +9,7 @@ export const PERSONA_FILES = [
   "builder-plan.md",
 ];
 
-const DEFAULT_REPOSITORY = "mgr-ict/opencode-planner-plugin";
+const DEFAULT_REPOSITORY = "mgr-ict-eji/opencode-planner-plugin";
 
 function repositoryName(value) {
   const match = String(value || DEFAULT_REPOSITORY).trim().match(/^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/);

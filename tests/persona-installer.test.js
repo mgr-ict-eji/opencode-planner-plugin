@@ -3,11 +3,15 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { createPersonaInstaller, PERSONA_FILES } from "../plugins/persona-installer.js";
+import { createPersonaInstaller, DEFAULT_REPOSITORY, PERSONA_FILES } from "../plugins/persona-installer.js";
 
 function response(status, body) {
   return { ok: status >= 200 && status < 300, status, text: async () => typeof body === "string" ? body : JSON.stringify(body) };
 }
+
+test("uses the published planner repository by default", async () => {
+  assert.equal(DEFAULT_REPOSITORY, "mgr-ict-eji/opencode-planner-plugin");
+});
 
 test("installs every managed persona file from the latest release", async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "persona-test-"));
